@@ -1,21 +1,17 @@
-// Nalepi ovde Firebase konfiguraciju svog projekta:
-// Firebase konzola > Project settings > Your apps > Web app > SDK setup and configuration > Config
-//
-// Dok je apiKey prazan, forum radi u DEMO režimu (podaci se čuvaju samo u tvom pregledaču).
-// Ovaj ključ nije tajna: bezbednost obezbeđuju pravila u firestore.rules.
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
 
-export const firebaseConfig = {
-  apiKey: "AIzaSyAuiTkN46vvdis9WADJ3ssKR50Ei3yw4ps",
-  authDomain: "forum-f8d36.firebaseapp.com",
-  projectId: "forum-f8d36",
-  storageBucket: "forum-f8d36.firebasestorage.app",
-  messagingSenderId: "3751749610",
-  appId: "1:3751749610:web:c7ab68623dbad1110e3493",
+// Your web app's Firebase configuration
+const firebaseConfig = {
+  apiKey: "AIzaSyBckG3Wid0A705Fu9HI9aQmf-TEVnKgG5s",
+  authDomain: "forumblackmesa.firebaseapp.com",
+  projectId: "forumblackmesa",
+  storageBucket: "forumblackmesa.firebasestorage.app",
+  messagingSenderId: "33607438821",
+  appId: "1:33607438821:web:691c27bcfdcdbefb29df0c"
 };
 
-export const settings = {
-  // true = objave može da vidi samo prijavljen učenik.
-  // Ako uključiš ovo, u firestore.rules promeni "allow read: if true" u "allow read: if signedIn()"
-  // za kolekcije posts i comments.
-  requireLoginToRead: false,
-};
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
