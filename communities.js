@@ -9,7 +9,7 @@ export const BUILTIN = [
     id: "novosti",
     name: "Novosti",
     desc: "Vesti i pravila od tima Glasa. Ovde objavljuju samo administratori.",
-    emoji: "📣",
+    emoji: "",
     color: "#FF4FA3",
     adminOnly: true,
   },
@@ -17,63 +17,63 @@ export const BUILTIN = [
     id: "opste",
     name: "Opšte",
     desc: "Razgovor o svemu što ne staje u druge forume.",
-    emoji: "💬",
+    emoji: "",
     color: "#8B7CFF",
   },
   {
     id: "gaming",
     name: "Gaming",
     desc: "Igrice, konzole, PC, turniri i priče sa ekrana.",
-    emoji: "🎮",
+    emoji: "",
     color: "#35E0FF",
   },
   {
     id: "muzika",
     name: "Muzika",
     desc: "Šta slušaš, šta preporučuješ i šta ti ne silazi sa repeat-a.",
-    emoji: "🎧",
+    emoji: "",
     color: "#B26BFF",
   },
   {
     id: "filmovi",
     name: "Filmovi i serije",
     desc: "Šta gledati, šta preskočiti i šta te je zalepilo za ekran.",
-    emoji: "🍿",
+    emoji: "",
     color: "#FFB84D",
   },
   {
     id: "sport",
     name: "Sport",
     desc: "Utakmice, treninzi i sve između.",
-    emoji: "⚽",
+    emoji: "",
     color: "#2EF2A0",
   },
   {
     id: "mimovi",
     name: "Mimovi",
     desc: "Šale i mimovi. Dozvoljeno je sve što nije na tuđ račun.",
-    emoji: "😂",
+    emoji: "",
     color: "#FFE14D",
   },
   {
     id: "saveti",
     name: "Pitanja i saveti",
     desc: "Pitaj šta god te muči: škola, drugari, navike, život.",
-    emoji: "🙋",
+    emoji: "",
     color: "#FF8A5C",
   },
   {
     id: "tehnika",
     name: "Tehnika i kod",
     desc: "Programiranje, elektronika, gedžeti i projekti.",
-    emoji: "💻",
+    emoji: "",
     color: "#5CD6FF",
   },
   {
     id: "skola",
     name: "Škola",
     desc: "Predmeti, profesori, ispiti i preživljavanje do raspusta.",
-    emoji: "🎒",
+    emoji: "",
     color: "#7CE08A",
   },
 ];
@@ -83,7 +83,7 @@ export const COMMUNITIES = [...BUILTIN];
 
 export const FORUM_LIMITS = { name: 30, desc: 120 };
 export const FORUM_COLORS = ["#6D4AFF", "#FF4FA3", "#35E0FF", "#2EF2A0", "#FFB84D", "#FF8A5C", "#FFE14D", "#B26BFF"];
-export const FORUM_EMOJIS = ["🎨", "📚", "🐶", "🍕", "🚗", "✈️", "🏀", "📸", "🤖", "🎬", "🧠", "🔥"];
+export const FORUM_EMOJIS = [];
 const COLOR_RE = /^#[0-9A-Fa-f]{6}$/;
 
 export const isBuiltin = (id) => BUILTIN.some((c) => c.id === id);
@@ -107,7 +107,7 @@ export function setCustomForums(list) {
   const clean = (f) => ({
     name: String(f.name || ""),
     desc: String(f.desc || ""),
-    emoji: String(f.emoji || ""),
+    emoji: "",
     color: COLOR_RE.test(f.color || "") ? f.color : "",
   });
   const overrides = new Map((list || []).filter((f) => f && isBuiltin(f.id)).map((f) => [f.id, clean(f)]));
@@ -121,7 +121,7 @@ export function setCustomForums(list) {
       id: String(f.id),
       name: String(f.name || f.id),
       desc: String(f.desc || ""),
-      emoji: String(f.emoji || "💬"),
+      emoji: "",
       color: COLOR_RE.test(f.color || "") ? f.color : "#8B7CFF",
       adminOnly: f.adminOnly === true,
       custom: true,
@@ -133,7 +133,7 @@ export function setCustomForums(list) {
   COMMUNITIES.push(...base, ...custom);
 }
 
-export const ALL_FORUMS = { id: "", name: "Sve objave", emoji: "✨", color: "#8B7CFF" };
+export const ALL_FORUMS = { id: "", name: "Sve objave", emoji: "", color: "#8B7CFF" };
 
 export function getCommunity(id) {
   return (
@@ -141,7 +141,7 @@ export function getCommunity(id) {
       id,
       name: id ? id.replace(/-/g, " ") : "Nepoznat forum",
       desc: "",
-      emoji: "💬",
+      emoji: "",
       color: "#8B7CFF",
     }
   );
