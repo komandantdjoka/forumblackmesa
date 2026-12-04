@@ -5,12 +5,12 @@ import { initializeApp } from "firebase/app";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyBckG3Wid0A705Fu9HI9aQmf-TEVnKgG5s",
-  authDomain: "forumblackmesa.firebaseapp.com",
-  projectId: "forumblackmesa",
-  storageBucket: "forumblackmesa.firebasestorage.app",
-  messagingSenderId: "33607438821",
-  appId: "1:33607438821:web:691c27bcfdcdbefb29df0c"
+  apiKey: "AIzaSyC0BrZvy2Ly70LvrYDnaB9O8SlALRtv0-o",
+  authDomain: "forumbm.firebaseapp.com",
+  projectId: "forumbm",
+  storageBucket: "forumbm.firebasestorage.app",
+  messagingSenderId: "833073952498",
+  appId: "1:833073952498:web:4a9fd0af9a077f9d07826b"
 };
 
 // Initialize Firebase
